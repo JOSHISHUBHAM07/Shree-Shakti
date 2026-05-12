@@ -1,264 +1,133 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Package, User, Heart, MapPin, LogOut } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { Package, Heart, User, Clock } from 'lucide-react';
 import useAuthStore from '../store/authStore';
 import useOrderStore from '../store/orderStore';
-import useWishlistStore from '../store/wishlistStore';
-import { useToastStore } from '../components/ui/Toast';
-import api from '../lib/api';
+import LotusMotif from '../components/ui/LotusMotif';
 
-const statusColors = {
-  delivered: 'bg-green-100 text-green-700',
-  shipped: 'bg-blue-100 text-blue-700',
-  processing: 'bg-yellow-100 text-yellow-700',
-  cancelled: 'bg-red-100 text-red-600',
+const STATUS_COLOR = {
+  pending: 'text-amber-600 bg-amber-50',
+  processing: 'text-blue-600 bg-blue-50',
+  shipped: 'text-indigo-600 bg-indigo-50',
+  out_for_delivery: 'text-purple-600 bg-purple-50',
+  delivered: 'text-green-600 bg-green-50',
+  cancelled: 'text-red-500 bg-red-50',
+  returned: 'text-orange-600 bg-orange-50',
 };
 
-const tabs = [
-  { id: 'orders', label: 'Orders', icon: Package },
-  { id: 'profile', label: 'Profile', icon: User },
-  { id: 'wishlist', label: 'Wishlist', icon: Heart },
-  { id: 'addresses', label: 'Addresses', icon: MapPin },
-];
-
-// ── Orders Tab ────────────────────────────────────────────────────────────────
-const OrdersTab = () => {
+export default function Dashboard() {
+  const { user, getDisplayName, getAvatar } = useAuthStore();
   const { orders, fetchMyOrders, isLoading } = useOrderStore();
+  const displayName = getDisplayName?.() || 'Patron';
+  const avatar = getAvatar?.();
 
-  useEffect(() => { fetchMyOrders(); }, []);
-
-  if (isLoading) return <div className="text-center font-serif text-primary py-10">Loading orders...</div>;
-
-  if (orders.length === 0) {
-    return (
-      <div className="text-center py-16">
-        <Package className="w-12 h-12 text-gray-200 mx-auto mb-4" />
-        <p className="font-serif text-xl text-gray-400">No orders yet.</p>
-      </div>
-    );
-  }
+  useEffect(() => { window.scrollTo(0, 0); fetchMyOrders(); }, []);
 
   return (
-    <div className="space-y-4">
-      {orders.map(order => (
-        <div key={order.id} className="bg-white border border-gray-100 p-6 hover:shadow-md transition-shadow">
-          <div className="flex items-center justify-between mb-3">
-            <span className="font-sans text-sm text-primary font-medium">{order.id}</span>
-            <span className={`text-xs font-sans px-3 py-1 rounded-full ${statusColors[order.status] || 'bg-gray-100 text-gray-500'}`}>
-              {order.status}
-            </span>
+    <div className="pt-28 pb-24 bg-background min-h-screen">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div>
+            <p className="font-sans text-[10px] tracking-royal uppercase text-gold mb-2">My Account</p>
+            <h1 className="font-display font-light text-text" style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)' }}>
+              Welcome, <span className="italic">{displayName}</span>
+            </h1>
           </div>
-          <p className="text-xs text-gray-400 font-sans mb-2">
-            {new Date(order.created_at || order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
-          </p>
-          <p className="font-sans font-medium text-text">₹{(order.total_amount || order.totalAmount || 0).toLocaleString()}</p>
-        </div>
-      ))}
-    </div>
-  );
-};
-
-// ── Profile Tab ───────────────────────────────────────────────────────────────
-const ProfileTab = () => {
-  const { user, refreshUser } = useAuthStore();
-  const { addToast } = useToastStore();
-  const [form, setForm] = useState({ name: user?.name || '', phone: user?.phone || '' });
-  const [isSaving, setIsSaving] = useState(false);
-
-  const handleSave = async () => {
-    setIsSaving(true);
-    try {
-      await api.put('/users/profile', form);
-      await refreshUser();
-      addToast({ type: 'success', title: 'Saved!', message: 'Profile updated successfully.' });
-    } catch {
-      addToast({ type: 'error', title: 'Error', message: 'Failed to update profile.' });
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  return (
-    <div className="bg-white p-8 border border-gray-100 max-w-lg">
-      <h3 className="font-serif text-2xl mb-8">Personal Information</h3>
-      <div className="space-y-8">
-        {[{ key: 'name', label: 'Full Name' }, { key: 'phone', label: 'Phone Number' }].map(({ key, label }) => (
-          <div key={key} className="relative">
-            <input
-              type="text"
-              value={form[key]}
-              onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-              className="peer w-full border-b border-gray-300 bg-transparent py-3 text-text outline-none focus:border-primary transition-colors"
-              placeholder=" "
-            />
-            <label className="absolute left-0 -top-4 text-xs text-gray-400 uppercase tracking-wider">
-              {label}
-            </label>
-          </div>
-        ))}
-        <div className="relative">
-          <input
-            type="email"
-            value={user?.email || ''}
-            disabled
-            className="w-full border-b border-gray-200 bg-transparent py-3 text-gray-400 outline-none cursor-not-allowed"
-          />
-          <label className="absolute left-0 -top-4 text-xs text-gray-400 uppercase tracking-wider">
-            Email (read-only)
-          </label>
-        </div>
-        <button
-          onClick={handleSave}
-          disabled={isSaving}
-          className="px-8 py-3 bg-primary text-white font-sans text-sm tracking-widest uppercase hover:bg-secondary hover:text-primary transition-all duration-500 disabled:opacity-60"
-        >
-          {isSaving ? 'Saving...' : 'Save Changes'}
-        </button>
-      </div>
-    </div>
-  );
-};
-
-// ── Wishlist Tab ──────────────────────────────────────────────────────────────
-const WishlistTab = () => {
-  const { items, fetchWishlist, isLoading } = useWishlistStore();
-
-  useEffect(() => { fetchWishlist(); }, []);
-
-  if (isLoading) return <div className="text-center font-serif text-primary py-10">Loading wishlist...</div>;
-
-  if (items.length === 0) {
-    return (
-      <div className="text-center py-16">
-        <Heart className="w-12 h-12 text-gray-200 mx-auto mb-4" />
-        <p className="font-serif text-xl text-gray-400">Your wishlist is empty.</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-      {items.map(item => (
-        <div key={item.id} className="group cursor-pointer">
-          <div className="aspect-[3/4] overflow-hidden bg-white mb-3 relative">
-            <img src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-          </div>
-          <h4 className="font-serif text-sm text-text">{item.name}</h4>
-          <p className="text-xs text-gray-500">₹{item.price?.toLocaleString()}</p>
-        </div>
-      ))}
-    </div>
-  );
-};
-
-// ── Addresses Tab ─────────────────────────────────────────────────────────────
-const AddressesTab = () => {
-  const [addresses, setAddresses] = useState([]);
-
-  useEffect(() => {
-    api.get('/users/addresses').then(r => setAddresses(r.data)).catch(() => {});
-  }, []);
-
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {addresses.map(addr => (
-        <div key={addr.id} className={`bg-white p-6 border-2 ${addr.is_default ? 'border-primary' : 'border-gray-100'}`}>
-          {addr.is_default && <span className="text-xs bg-primary text-white px-2 py-0.5 uppercase tracking-wider mb-3 inline-block">Default</span>}
-          <p className="font-serif text-lg text-text mb-1">{addr.name}</p>
-          <p className="text-sm text-gray-500 font-sans">{addr.line1}</p>
-          <p className="text-sm text-gray-500 font-sans">{addr.city}, {addr.state} — {addr.pincode}</p>
-          <p className="text-sm text-gray-500 font-sans mt-1">{addr.phone}</p>
-        </div>
-      ))}
-      <button className="border-2 border-dashed border-gray-300 p-6 flex flex-col items-center justify-center gap-2 hover:border-primary hover:text-primary transition-colors text-gray-400">
-        <MapPin className="w-8 h-8" />
-        <span className="font-sans text-sm uppercase tracking-wider">Add New Address</span>
-      </button>
-    </div>
-  );
-};
-
-// ── Main Dashboard Component ──────────────────────────────────────────────────
-const Dashboard = () => {
-  const [activeTab, setActiveTab] = useState('orders');
-  const { user, logout } = useAuthStore();
-  const navigate = useNavigate();
-
-  useEffect(() => { window.scrollTo(0, 0); }, []);
-
-  const handleLogout = () => {
-    logout();
-    navigate('/');
-  };
-
-  const tabContent = {
-    orders: <OrdersTab />,
-    profile: <ProfileTab />,
-    wishlist: <WishlistTab />,
-    addresses: <AddressesTab />,
-  };
-
-  return (
-    <div className="pt-32 pb-24 bg-background min-h-screen">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col lg:flex-row gap-12">
-          {/* Sidebar */}
-          <aside className="lg:w-64 flex-shrink-0">
-            <div className="bg-white p-6 mb-6 flex items-center gap-4 shadow-sm">
-              <div className="w-14 h-14 rounded-full bg-secondary flex items-center justify-center">
-                <span className="font-script text-3xl text-primary">{user?.name?.[0] || 'U'}</span>
-              </div>
-              <div>
-                <p className="font-serif text-lg text-text">{user?.name || 'Guest'}</p>
-                <p className="text-xs text-gray-400 font-sans capitalize">{user?.role || 'member'}</p>
-              </div>
+          <div className="flex items-center gap-4 p-5 bg-ivory shadow-card">
+            {avatar
+              ? <img src={avatar} alt={displayName} className="w-14 h-14 rounded-full object-cover ring-2 ring-gold/30" />
+              : <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: '#6B1A1A' }}>
+                  <span className="font-script text-2xl text-gold">{displayName[0]}</span>
+                </div>
+            }
+            <div>
+              <p className="font-display text-lg text-text">{displayName}</p>
+              <p className="font-sans text-xs text-text/40">{user?.email}</p>
             </div>
+          </div>
+        </div>
 
-            <nav className="bg-white shadow-sm">
-              {tabs.map(({ id, label, icon: Icon }) => (
-                <button
-                  key={id}
-                  onClick={() => setActiveTab(id)}
-                  className={`w-full flex items-center gap-3 px-6 py-4 text-sm font-sans uppercase tracking-wider transition-all border-l-2 ${
-                    activeTab === id
-                      ? 'border-primary text-primary bg-primary/5'
-                      : 'border-transparent text-gray-500 hover:text-primary hover:bg-gray-50'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  {label}
-                </button>
+        {/* Quick links */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+          {[
+            { icon: Package, label: 'My Orders', count: orders.length, to: '#orders' },
+            { icon: Heart, label: 'Wishlist', count: null, to: '/wishlist' },
+            { icon: User, label: 'Profile', count: null, to: '/profile' },
+            { icon: Clock, label: 'Track Order', count: null, to: orders[0] ? `/orders/${orders[0].id}` : '#orders' },
+          ].map(({ icon: Icon, label, count, to }) => (
+            <Link key={label} to={to}
+              className="p-6 bg-ivory shadow-card hover:shadow-card-hover transition-all duration-500 group flex flex-col items-center gap-3 text-center">
+              <div className="w-12 h-12 rounded-full flex items-center justify-center bg-sand group-hover:bg-primary/10 transition-colors">
+                <Icon className="w-5 h-5 text-primary/60 group-hover:text-primary transition-colors" />
+              </div>
+              <span className="font-sans text-xs tracking-heritage uppercase text-text/60 group-hover:text-text transition-colors">{label}</span>
+              {count !== null && <span className="font-display text-xl text-primary">{count}</span>}
+            </Link>
+          ))}
+        </div>
+
+        {/* Orders */}
+        <div id="orders">
+          <div className="flex items-center gap-4 mb-8">
+            <h2 className="font-display text-2xl text-text" style={{ fontWeight: 400 }}>Order History</h2>
+            <div className="flex-1 h-px bg-gradient-to-r from-gold/30 to-transparent" />
+          </div>
+
+          {isLoading && (
+            <div className="space-y-4">
+              {[1,2,3].map(i => <div key={i} className="shimmer h-24 w-full" />)}
+            </div>
+          )}
+
+          {!isLoading && orders.length === 0 && (
+            <div className="flex flex-col items-center py-20 gap-6 bg-ivory shadow-card">
+              <LotusMotif size={70} color="#C9A84C" opacity={0.25} />
+              <p className="font-display italic text-text/30 text-2xl" style={{ fontWeight: 300 }}>No orders yet</p>
+              <Link to="/shop" className="font-sans text-xs tracking-heritage uppercase text-primary hover:text-gold transition-colors">
+                Start Shopping →
+              </Link>
+            </div>
+          )}
+
+          {!isLoading && orders.length > 0 && (
+            <div className="space-y-4">
+              {orders.map((order, i) => (
+                <motion.div key={order.id}
+                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }} transition={{ delay: i * 0.08 }}
+                  className="bg-ivory p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4 hover:shadow-card-hover transition-all duration-500 group">
+                  <div>
+                    <div className="flex items-center gap-3 mb-2">
+                      <p className="font-sans text-xs tracking-heritage uppercase text-text/40">Order #{order.id?.slice(0, 8)?.toUpperCase()}</p>
+                      <span className={`font-sans text-[10px] px-2 py-0.5 rounded-full capitalize ${STATUS_COLOR[order.status] || 'text-text/50 bg-sand'}`}>
+                        {order.status?.replace(/_/g, ' ')}
+                      </span>
+                    </div>
+                    <p className="font-display text-lg text-text" style={{ fontWeight: 400 }}>
+                      {order.items?.length} item{order.items?.length !== 1 ? 's' : ''}
+                    </p>
+                    <p className="font-sans text-xs text-text/40 mt-1">
+                      {order.created_at ? new Date(order.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}
+                    </p>
+                  </div>
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div className="text-right">
+                      <p className="font-display text-2xl text-primary">₹{Number(order.total_amount || 0).toLocaleString()}</p>
+                      <p className="font-sans text-xs text-text/40 mt-1">via {order.payment_method || 'Razorpay'}</p>
+                    </div>
+                    <Link to={`/orders/${order.id}`}
+                      className="px-4 py-2 border border-sand font-sans text-xs tracking-heritage uppercase text-text/60 hover:border-primary hover:text-primary transition-all whitespace-nowrap">
+                      Track →
+                    </Link>
+                  </div>
+                </motion.div>
               ))}
-              <button
-                onClick={handleLogout}
-                className="w-full flex items-center gap-3 px-6 py-4 text-sm font-sans uppercase tracking-wider text-gray-400 hover:text-red-500 transition-colors border-l-2 border-transparent"
-              >
-                <LogOut className="w-4 h-4" />
-                Logout
-              </button>
-            </nav>
-          </aside>
-
-          {/* Main content */}
-          <main className="flex-1">
-            <h1 className="font-serif text-4xl text-text mb-8 capitalize">{activeTab}</h1>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4, ease: 'easeOut' }}
-              >
-                {tabContent[activeTab]}
-              </motion.div>
-            </AnimatePresence>
-          </main>
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
-};
-
-export default Dashboard;
+}

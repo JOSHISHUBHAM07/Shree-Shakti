@@ -63,13 +63,17 @@ const ProductModal = ({ product, onClose, onSave }) => {
     <div className="fixed inset-0 bg-black/50 z-[100] flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-        className="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto"
+        className="bg-white w-full max-w-lg flex flex-col"
+        style={{ maxHeight: '90vh' }}
       >
-        <div className="flex items-center justify-between p-6 border-b border-gray-100">
+        {/* Sticky header */}
+        <div className="flex items-center justify-between p-6 border-b border-gray-100 flex-shrink-0">
           <h2 className="font-serif text-2xl">{product ? 'Edit Product' : 'Add Product'}</h2>
           <button onClick={onClose}><X className="w-5 h-5 text-gray-400 hover:text-primary transition-colors" /></button>
         </div>
-        <div className="p-6 space-y-5">
+
+        {/* Scrollable form body */}
+        <div className="flex-1 overflow-y-auto p-6 space-y-5 min-h-0">
           {[
             { key: 'name', label: 'Product Name', type: 'text' },
             { key: 'price', label: 'Price (₹)', type: 'number' },
@@ -97,7 +101,7 @@ const ProductModal = ({ product, onClose, onSave }) => {
             />
             {(form.image || imageFile) && (
               <div className="mt-2 text-xs text-gray-400">
-                {imageFile ? imageFile.name : 'Current image: ' + form.image.split('/').pop()}
+                {imageFile ? imageFile.name : 'Current: ' + form.image.split('/').pop()}
               </div>
             )}
           </div>
@@ -121,7 +125,9 @@ const ProductModal = ({ product, onClose, onSave }) => {
             />
           </div>
         </div>
-        <div className="p-6 border-t border-gray-100 flex gap-3">
+
+        {/* Sticky footer */}
+        <div className="p-6 border-t border-gray-100 flex gap-3 flex-shrink-0">
           <button onClick={onClose} className="flex-1 py-3 border border-gray-200 text-gray-500 text-sm uppercase tracking-wider hover:bg-gray-50 transition-colors">Cancel</button>
           <button onClick={handleSave} disabled={saving} className="flex-1 py-3 bg-primary text-white text-sm uppercase tracking-wider hover:bg-secondary hover:text-primary transition-all duration-300 disabled:opacity-60">
             {saving ? 'Saving...' : 'Save Product'}
@@ -130,6 +136,7 @@ const ProductModal = ({ product, onClose, onSave }) => {
       </motion.div>
     </div>
   );
+
 };
 
 // ── Products Tab ───────────────────────────────────────────────────────────────

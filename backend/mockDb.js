@@ -1,61 +1,225 @@
-// ── Mock Users (mutable, for testing auth) ────────────────────────────────────
+// ── Mock Users ─────────────────────────────────────────────────────────────────
 const mockUsers = [
-  { id: 1, name: 'Demo User', email: 'demo@shreeshakti.com', password: '$2a$12$demo_hashed_password', role: 'customer' },
-  { id: 2, name: 'Admin User', email: 'admin@shreeshakti.com', password: '$2a$12$demo_hashed_password', role: 'admin' },
+  { id: 'u1', name: 'Priya Mehta', email: 'demo@shreeshakti.com', password: '$2a$12$LQv3c1yqBWVHxkd0LQ4YCOusgAMvT2XU6uGJv8mJz3GQeXlm8Sq3u', role: 'customer', phone: '+91 98765 43210', gender: 'Female' },
+  { id: 'u2', name: 'Admin User', email: 'admin@shreeshakti.com', password: '$2a$12$LQv3c1yqBWVHxkd0LQ4YCOusgAMvT2XU6uGJv8mJz3GQeXlm8Sq3u', role: 'admin', phone: '+91 99999 00000', gender: 'Female' },
 ];
 
-// ── Mock Products ─────────────────────────────────────────────────────────────
+// ── Gujarati Heritage Product Catalog ─────────────────────────────────────────
 const products = [
-  { 
-    id: 1, 
-    name: 'Royal Crimson Saree', 
-    price: 12499, 
-    category: 'Sarees', 
-    image: '/assets/saree_model_1778095748088.png',
-    description: 'Experience unparalleled luxury with our Royal Crimson Saree. Handwoven by master artisans, this piece features intricate zari work and a soft, flowing drape that flatters every silhouette. Perfect for weddings and grand festive occasions.',
-    sizes: ['Standard', 'Custom Fit'],
-    colors: ['#B11226', '#E8AEB7', '#D4AF37'],
-    stock: 15
+  {
+    id: 'p1',
+    name: 'Royal Maroon Banarasi Saree',
+    price: 18500,
+    mrp: 24000,
+    category: 'Sarees',
+    image: '/assets/product_saree_royal.png',
+    images: ['/assets/product_saree_royal.png', '/assets/hero_main.png', '/assets/cultural_bandhani.png'],
+    description: 'An exquisite Banarasi silk saree in deep maroon, handwoven by master weavers from Varanasi. The antique gold zari border captures centuries of artistry in every thread.',
+    sizes: ['Standard', 'Custom Blouse'],
+    colors: ['#6B1A1A', '#2A0808', '#C9A84C'],
+    stock: 8,
+    fabric: 'Pure Silk',
+    artisan: 'Savitaben Patel',
+    region: 'Jamnagar, Gujarat',
+    details: {
+      'Fabric Details': 'Pure Banarasi silk with natural dyes, finished with antique gold zari border. Weight: 650g.',
+      'Artisan Story': 'Woven by Savitaben Patel, a third-generation Bandhani artisan from Jamnagar with 32 years of expertise.',
+      'Cultural Heritage': 'This design draws from 400-year-old Gujarati textile traditions with authentic Bandhani resist-dyeing.',
+      'Care Instructions': 'Dry clean only. Store in muslin cloth. Avoid direct sunlight. Steam — do not iron directly on embroidery.'
+    },
+    rating: 4.8,
+    review_count: 127,
+    badge: 'bestseller',
   },
-  { 
-    id: 2, 
-    name: 'Blush Rose Kurti', 
-    price: 4999, 
-    category: 'Kurtis', 
-    image: '/assets/kurti_model_1778095763402.png',
-    description: 'An elegant soft pink kurti designed for minimal luxury. Made with breathable, high-quality fabric, perfect for daytime events or casual premium wear.',
-    sizes: ['S', 'M', 'L', 'XL'],
-    colors: ['#E8AEB7'],
-    stock: 30
-  },
-  { 
-    id: 3, 
-    name: 'Gold Fusion Dress', 
-    price: 8999, 
-    category: 'Western', 
-    image: '/assets/western_model_1778095780004.png',
-    description: 'A modern fusion western outfit in gold and cream. Blends traditional aesthetics with contemporary cuts for a standout look.',
-    sizes: ['S', 'M', 'L'],
-    colors: ['#D4AF37', '#F8F4F1'],
-    stock: 12
-  },
-  { 
-    id: 4, 
-    name: 'Regal Festive Lehenga', 
-    price: 24999, 
-    category: 'Festive', 
-    image: '/assets/festive_model_1778095801416.png',
-    description: 'A luxurious festive lehenga in deep red and gold. Crafted for royalty with heavy embellishments and a stunning dupatta.',
+  {
+    id: 'p2',
+    name: 'Crimson Bridal Lehenga',
+    price: 34999,
+    mrp: 45000,
+    category: 'Lehengas',
+    image: '/assets/product_lehenga_bridal.png',
+    images: ['/assets/product_lehenga_bridal.png', '/assets/collection_bridal.png'],
+    description: 'A magnificent bridal lehenga in crimson red with heavy Zardozi embroidery. Crafted for the modern bride who values heritage and grandeur on her most special day.',
     sizes: ['Custom Fit'],
-    colors: ['#B11226', '#D4AF37'],
-    stock: 5
-  }
+    colors: ['#DC143C', '#6B1A1A', '#C9A84C'],
+    stock: 3,
+    fabric: 'Velvet',
+    artisan: 'Ruxmaniben Vora',
+    region: 'Surat, Gujarat',
+    details: {
+      'Fabric Details': 'Premium red velvet with hand-embroidered Zardozi work. Includes matching dupatta and blouse.',
+      'Artisan Story': 'Ruxmaniben Vora, 28-year master of Zardozi embroidery from Surat, crafts each lehenga over 3 weeks.',
+      'Cultural Heritage': 'Inspired by royal Mughal-era bridal wear adapted through Gujarati sensibilities.',
+      'Care Instructions': 'Dry clean only. Keep away from moisture. Store flat in the garment bag provided.'
+    },
+    rating: 5.0,
+    review_count: 48,
+    badge: 'limited',
+  },
+  {
+    id: 'p3',
+    name: 'Terracotta Handloom Saree',
+    price: 8900,
+    mrp: 11000,
+    category: 'Handloom',
+    image: '/assets/product_handloom_saree.png',
+    images: ['/assets/product_handloom_saree.png', '/assets/artisan_handloom.png'],
+    description: 'A beautiful terracotta handloom saree with traditional Patan Patola-inspired patterns. Made on pit looms by artisan families in Patan, Gujarat.',
+    sizes: ['Standard'],
+    colors: ['#C07340', '#8B3A2A', '#F5DEB3'],
+    stock: 20,
+    fabric: 'Cotton',
+    artisan: 'Meenaben Desai',
+    region: 'Patan, Gujarat',
+    details: {
+      'Fabric Details': 'Handwoven pure cotton with natural terracotta dyes. Soft and breathable for daily wear.',
+      'Artisan Story': 'Meenaben Desai has been weaving for 40 years on traditional pit looms passed down three generations.',
+      'Cultural Heritage': 'Patan has been a center of weaving excellence since the Solanki dynasty era (950-1300 CE).',
+      'Care Instructions': 'Hand wash in cold water with mild detergent. Dry in shade. Iron on medium heat.'
+    },
+    rating: 4.6,
+    review_count: 89,
+    badge: 'new',
+  },
+  {
+    id: 'p4',
+    name: 'Festive Teal Anarkali Suit',
+    price: 12500,
+    mrp: 16000,
+    category: 'Festive Wear',
+    image: '/assets/product_festive_suit.png',
+    images: ['/assets/product_festive_suit.png', '/assets/collection_navratri.png'],
+    description: 'A floor-length Anarkali in jewel teal, adorned with mirror work and thread embroidery. Perfect for Navratri, Diwali, and festive evenings.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['#008080', '#006666', '#C9A84C'],
+    stock: 25,
+    fabric: 'Georgette',
+    artisan: 'Craftswomen Collective',
+    region: 'Bhuj, Gujarat',
+    details: {
+      'Fabric Details': 'Premium georgette with dense mirror embroidery. Comes with matching palazzo and dupatta.',
+      'Artisan Story': 'Made by a collective of 15 craftswomen in Bhuj who specialize in Kutchi mirror work.',
+      'Cultural Heritage': 'Mirror work (Shisha) is a traditional Kutchi art form dating back over 500 years.',
+      'Care Instructions': 'Dry clean recommended. Hand wash gently if needed. Iron on reverse side only.'
+    },
+    rating: 4.7,
+    review_count: 203,
+    badge: 'new',
+  },
+  {
+    id: 'p5',
+    name: 'Navratri Chaniya Choli Set',
+    price: 9800,
+    mrp: 13000,
+    category: 'Festive Wear',
+    image: '/assets/collection_navratri.png',
+    images: ['/assets/collection_navratri.png'],
+    description: 'A vibrant Chaniya Choli set in traditional Navratri colors with hand-embroidered gota patti work. Designed for 9 nights of celebration and garba.',
+    sizes: ['S', 'M', 'L', 'XL', 'Free Size'],
+    colors: ['#FF6B35', '#E84393', '#FFD700', '#FF1493'],
+    stock: 40,
+    fabric: 'Cotton',
+    artisan: 'Rajiben Arts',
+    region: 'Rajkot, Gujarat',
+    rating: 4.5,
+    review_count: 312,
+    badge: 'bestseller',
+  },
+  {
+    id: 'p6',
+    name: 'Ivory Bridal Collection Saree',
+    price: 28000,
+    mrp: 35000,
+    category: 'Bridal',
+    image: '/assets/collection_bridal.png',
+    images: ['/assets/collection_bridal.png', '/assets/product_lehenga_bridal.png'],
+    description: 'An ethereal ivory bridal saree with gold Zardozi floral embroidery. A choice for the bride who prefers understated luxury and timeless elegance.',
+    sizes: ['Standard', 'Custom Blouse'],
+    colors: ['#F5EFE6', '#C9A84C', '#F0E6D3'],
+    stock: 5,
+    fabric: 'Pure Silk',
+    artisan: 'Savitaben Patel',
+    region: 'Jamnagar, Gujarat',
+    rating: 4.9,
+    review_count: 62,
+    badge: 'limited',
+  },
+  {
+    id: 'p7',
+    name: 'Bandhani Block Print Kurta',
+    price: 4500,
+    mrp: 6000,
+    category: 'Kurtis',
+    image: '/assets/cultural_bandhani.png',
+    images: ['/assets/cultural_bandhani.png'],
+    description: 'A breezily elegant Bandhani-print cotton kurta in indigo and white. Pairs perfectly with palazzo pants for an effortlessly chic everyday look.',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    colors: ['#1B2A4A', '#FFFFFF', '#E8DDD0'],
+    stock: 50,
+    fabric: 'Cotton',
+    artisan: 'Artisan Collective',
+    region: 'Ahmedabad, Gujarat',
+    rating: 4.4,
+    review_count: 445,
+    badge: 'bestseller',
+  },
+  {
+    id: 'p8',
+    name: 'Emerald Handloom Silk Dupatta',
+    price: 3200,
+    mrp: 4500,
+    category: 'Handloom',
+    image: '/assets/artisan_handloom.png',
+    images: ['/assets/artisan_handloom.png'],
+    description: 'A handwoven emerald green silk dupatta with delicate gold thread work along the border. The perfect companion to any ethnic ensemble.',
+    sizes: ['Standard'],
+    colors: ['#2D6A4F', '#C9A84C'],
+    stock: 18,
+    fabric: 'Pure Silk',
+    artisan: 'Meenaben Desai',
+    region: 'Patan, Gujarat',
+    rating: 4.7,
+    review_count: 78,
+  },
 ];
 
-const categories = ['All', 'Sarees', 'Kurtis', 'Western', 'Festive'];
+// ── Categories matching frontend FilterSidebar ────────────────────────────────
+const categories = ['All', 'Sarees', 'Lehengas', 'Handloom', 'Festive Wear', 'Bridal', 'Kurtis'];
 
-module.exports = {
-  products,
-  categories,
-  mockUsers,
-};
+// ── Mock Reviews ──────────────────────────────────────────────────────────────
+const mockReviews = [
+  { id: 'r1', product_id: 'p1', user_id: 'u1', user_name: 'Priya M.', location: 'Mumbai', rating: 5, title: 'Absolutely stunning!', body: 'The fabric quality is exceptional. The Bandhani work is intricate and the colors are exactly as shown. Fast delivery too!', helpful: 24, verified: true, created_at: new Date('2025-04-12').toISOString() },
+  { id: 'r2', product_id: 'p1', user_id: 'u2', user_name: 'Ananya S.', location: 'Surat', rating: 4, title: 'Beautiful craftsmanship', body: 'Loved the saree. The zari work is very detailed. Only slight issue was the blouse piece color was a shade lighter than expected.', helpful: 12, verified: true, created_at: new Date('2025-03-28').toISOString() },
+  { id: 'r3', product_id: 'p2', user_id: 'u1', user_name: 'Deepika R.', location: 'Delhi', rating: 5, title: 'Worth every rupee', body: 'Ordered for my daughter\'s wedding. The quality is comparable to designer brands. The artisan note inside was a lovely touch!', helpful: 31, verified: true, created_at: new Date('2025-03-05').toISOString() },
+];
+
+// ── Mock Addresses ────────────────────────────────────────────────────────────
+const mockAddresses = [
+  { id: 'a1', user_id: 'u1', name: 'Priya Mehta', line1: '14 Artisan Quarter, Ellisbridge', city: 'Ahmedabad', state: 'Gujarat', pincode: '380006', phone: '+91 98765 43210', is_default: true },
+];
+
+// ── Mock Orders ───────────────────────────────────────────────────────────────
+const mockOrders = [
+  {
+    id: 'SS-10021',
+    user_id: 'u1',
+    items: [{ id: 'p1', name: 'Royal Maroon Banarasi Saree', price: 18500, quantity: 1, size: 'Standard', image: '/assets/product_saree_royal.png' }],
+    shipping_address: { name: 'Priya Mehta', city: 'Ahmedabad', state: 'Gujarat' },
+    total: 18500,
+    status: 'delivered',
+    payment_method: 'Razorpay',
+    created_at: new Date('2025-04-01').toISOString()
+  },
+  {
+    id: 'SS-10020',
+    user_id: 'u1',
+    items: [{ id: 'p3', name: 'Terracotta Handloom Saree', price: 8900, quantity: 1, size: 'Standard', image: '/assets/product_handloom_saree.png' }],
+    shipping_address: { name: 'Priya Mehta', city: 'Mumbai', state: 'Maharashtra' },
+    total: 8900,
+    status: 'shipped',
+    payment_method: 'UPI',
+    created_at: new Date('2025-04-18').toISOString()
+  },
+];
+
+module.exports = { products, categories, mockUsers, mockReviews, mockAddresses, mockOrders };

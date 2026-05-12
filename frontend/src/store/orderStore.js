@@ -102,9 +102,11 @@ const useOrderStore = create((set, get) => ({
     set({ isLoading: true });
     try {
       const { data } = await api.get('/orders');
-      set({ orders: data, isLoading: false });
+      // Response is { orders: [], total, page, totalPages }
+      const orders = Array.isArray(data) ? data : (data?.orders || []);
+      set({ orders, isLoading: false });
     } catch {
-      set({ isLoading: false });
+      set({ orders: [], isLoading: false });
     }
   },
 

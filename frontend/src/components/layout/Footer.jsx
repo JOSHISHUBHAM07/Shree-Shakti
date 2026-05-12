@@ -1,67 +1,115 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import LotusMotif from '../ui/LotusMotif';
+import GoldDivider from '../ui/GoldDivider';
 
-const Footer = () => {
-  return (
-    <footer className="bg-white border-t border-secondary/30 pt-16 pb-8">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          {/* Brand Info */}
-          <div className="col-span-1 md:col-span-1">
-            <h2 className="font-script text-4xl text-primary font-bold mb-4">Shree Shakti</h2>
-            <p className="text-sm text-gray-500 mb-6 font-sans">
-              Discover our signature collection of premium women's clothing, blending Indian cultural aesthetics with modern boutique luxury.
-            </p>
-          </div>
+const SHOP_LINKS = ['Sarees', 'Lehengas', 'Handloom', 'Festive Wear', 'Bridal'];
+const HELP_LINKS = ['Contact Us', 'Shipping Info', 'Returns & Exchanges', 'Size Guide', 'FAQ'];
+const SOCIAL = [
+  { name: 'Instagram', href: '#', icon: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z' },
+  { name: 'Pinterest', href: '#', icon: 'M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z' },
+  { name: 'Facebook', href: '#', icon: 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z' },
+];
 
-          {/* Links */}
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-text mb-4">Shop</h3>
-            <ul className="space-y-3">
-              <li><Link to="/category/sarees" className="text-gray-500 hover:text-primary transition-colors text-sm">Sarees</Link></li>
-              <li><Link to="/category/kurtis" className="text-gray-500 hover:text-primary transition-colors text-sm">Kurtis</Link></li>
-              <li><Link to="/category/western" className="text-gray-500 hover:text-primary transition-colors text-sm">Western Wear</Link></li>
-              <li><Link to="/category/festive" className="text-gray-500 hover:text-primary transition-colors text-sm">Festive Collection</Link></li>
-            </ul>
-          </div>
+const Footer = () => (
+  <footer className="relative overflow-hidden" style={{ background: '#1A0505' }}>
+    {/* Bandhani dot texture */}
+    <div className="absolute inset-0 bandhani-pattern opacity-15 pointer-events-none" />
 
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-text mb-4">Help</h3>
-            <ul className="space-y-3">
-              <li><Link to="/contact" className="text-gray-500 hover:text-primary transition-colors text-sm">Contact Us</Link></li>
-              <li><Link to="/shipping" className="text-gray-500 hover:text-primary transition-colors text-sm">Shipping Info</Link></li>
-              <li><Link to="/returns" className="text-gray-500 hover:text-primary transition-colors text-sm">Returns & Exchanges</Link></li>
-              <li><Link to="/faq" className="text-gray-500 hover:text-primary transition-colors text-sm">FAQ</Link></li>
-            </ul>
-          </div>
+    {/* Top gold accent */}
+    <div className="h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
 
-          {/* Newsletter */}
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-text mb-4">Newsletter</h3>
-            <p className="text-sm text-gray-500 mb-4">Subscribe for exclusive offers and new arrival alerts.</p>
-            <form className="flex border-b border-gray-300 pb-2">
-              <input 
-                type="email" 
-                placeholder="Enter your email" 
-                className="bg-transparent border-none outline-none text-sm w-full text-text placeholder-gray-400"
-              />
-              <button type="submit" className="text-primary text-sm font-medium hover:text-secondary transition-colors uppercase tracking-wider">
-                Subscribe
-              </button>
-            </form>
+    <div className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-10">
+      {/* Central Lotus + Quote */}
+      <div className="flex flex-col items-center mb-16">
+        <LotusMotif size={70} color="#C9A84C" opacity={0.6} />
+        <h2 className="font-script text-5xl text-gold mt-4 mb-3">Shree Shakti</h2>
+        <GoldDivider className="w-48 my-4" withLotus={false} />
+        <p className="font-display italic text-ivory/50 text-xl mt-2" style={{ fontWeight: 300 }}>
+          "Crafted by tradition. Worn with grace."
+        </p>
+      </div>
+
+      {/* Links grid */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-16">
+        {/* Brand */}
+        <div>
+          <p className="font-sans text-[10px] tracking-royal uppercase text-gold/60 mb-5">Our Story</p>
+          <p className="font-sans text-sm text-ivory/40 leading-relaxed">
+            Celebrating Gujarat's timeless artistry through handcrafted ethnic fashion. Every thread carries a story of heritage, femininity, and grace.
+          </p>
+          <div className="flex gap-4 mt-6">
+            {SOCIAL.map(({ name, href, icon }) => (
+              <a key={name} href={href} aria-label={name}
+                className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-ivory/40 hover:text-gold hover:border-gold/50 transition-all duration-300">
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
+                  <path d={icon} />
+                </svg>
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-gray-100 text-xs text-gray-400">
-          <p>&copy; {new Date().getFullYear()} Shree Shakti. All rights reserved.</p>
-          <div className="flex space-x-4 mt-4 md:mt-0">
-            <Link to="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-primary transition-colors">Terms of Service</Link>
-          </div>
+        {/* Shop */}
+        <div>
+          <p className="font-sans text-[10px] tracking-royal uppercase text-gold/60 mb-5">Shop</p>
+          <ul className="space-y-3">
+            {SHOP_LINKS.map((l) => (
+              <li key={l}>
+                <Link to={`/shop?category=${l.replace(' ', '+')}`}
+                  className="font-sans text-sm text-ivory/40 hover:text-gold transition-colors duration-300">
+                  {l}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Help */}
+        <div>
+          <p className="font-sans text-[10px] tracking-royal uppercase text-gold/60 mb-5">Support</p>
+          <ul className="space-y-3">
+            {HELP_LINKS.map((l) => (
+              <li key={l}>
+                <Link to="#" className="font-sans text-sm text-ivory/40 hover:text-gold transition-colors duration-300">{l}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Newsletter */}
+        <div>
+          <p className="font-sans text-[10px] tracking-royal uppercase text-gold/60 mb-5">Newsletter</p>
+          <p className="font-sans text-sm text-ivory/40 mb-5 leading-relaxed">
+            Subscribe for exclusive launches, artisan stories and cultural celebrations.
+          </p>
+          <form onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-3">
+            <input
+              type="email"
+              placeholder="Your email address"
+              className="w-full px-4 py-3 bg-white/5 border border-white/10 text-ivory/70 placeholder-ivory/25 font-sans text-sm outline-none focus:border-gold/50 transition-colors"
+            />
+            <button type="submit"
+              className="w-full py-3 bg-gradient-to-r from-gold-dark to-gold text-maroon-dark font-sans text-xs tracking-heritage uppercase hover:shadow-gold transition-all duration-500">
+              Subscribe
+            </button>
+          </form>
         </div>
       </div>
-    </footer>
-  );
-};
+
+      {/* Bottom bar */}
+      <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p className="font-sans text-xs text-ivory/25 text-center md:text-left">
+          © {new Date().getFullYear()} Shree Shakti. All rights reserved. Handcrafted in India.
+        </p>
+        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
+          {['Privacy Policy', 'Terms of Service', 'Shipping Policy'].map((l) => (
+            <Link key={l} to="#" className="font-sans text-xs text-ivory/25 hover:text-gold/60 transition-colors">{l}</Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

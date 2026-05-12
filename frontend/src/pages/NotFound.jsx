@@ -1,37 +1,37 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import LotusMotif from '../components/ui/LotusMotif';
 
-const NotFound = () => {
+export default function NotFound() {
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center text-center px-6">
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: 'easeOut' }}
-      >
-        <h1 className="font-script text-[10rem] leading-none text-primary/10 select-none">404</h1>
-        <h2 className="font-serif text-4xl text-text -mt-6 mb-4">Page Not Found</h2>
-        <p className="text-gray-500 font-sans mb-10 max-w-md mx-auto">
-          The page you are looking for doesn't exist or has been moved. Let's take you back to something beautiful.
-        </p>
-        <div className="flex gap-4 justify-center">
-          <Link
-            to="/"
-            className="px-8 py-4 bg-primary text-white font-sans text-sm tracking-widest uppercase hover:bg-secondary hover:text-primary transition-all duration-500"
-          >
-            Go Home
-          </Link>
-          <Link
-            to="/shop"
-            className="px-8 py-4 border border-gray-300 text-text font-sans text-sm tracking-widest uppercase hover:border-primary hover:text-primary transition-all duration-500"
-          >
-            Shop Now
-          </Link>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-ivory px-6 text-center">
+      <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}
+        className="flex flex-col items-center gap-6 max-w-lg">
+        <LotusMotif size={100} color="#C9A84C" opacity={0.4} />
+        <p className="font-sans text-[10px] tracking-royal uppercase text-gold">404 — Not Found</p>
+        <h1 className="font-display font-light text-text leading-none"
+          style={{ fontSize: 'clamp(4rem, 15vw, 10rem)', color: 'rgba(107,26,26,0.08)' }}>
+          404
+        </h1>
+        <div style={{ marginTop: '-3rem' }}>
+          <h2 className="font-display italic text-text text-3xl mb-4" style={{ fontWeight: 300 }}>
+            This thread is lost
+          </h2>
+          <p className="font-sans text-sm text-text/45 leading-relaxed mb-8">
+            The page you're looking for has wandered off like a dupatta in the wind. Let us guide you back to our collection.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/" className="px-8 py-3.5 font-sans text-xs tracking-royal uppercase hover:shadow-gold transition-all duration-500"
+              style={{ background: '#6B1A1A', color: '#F5EFE6' }}>
+              Return Home
+            </Link>
+            <Link to="/shop" className="px-8 py-3.5 border border-gold text-gold font-sans text-xs tracking-royal uppercase hover:bg-gold hover:text-maroon-dark transition-all duration-500">
+              Shop Collections
+            </Link>
+          </div>
         </div>
       </motion.div>
     </div>
   );
-};
-
-export default NotFound;
+}

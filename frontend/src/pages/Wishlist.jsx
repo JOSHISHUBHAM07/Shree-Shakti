@@ -1,74 +1,78 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Heart, ShoppingCart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { X, ShoppingBag } from 'lucide-react';
+import useWishlistStore from '../store/wishlistStore';
+import useCartStore from '../store/cartStore';
+import useUIStore from '../store/uiStore';
+import LotusMotif from '../components/ui/LotusMotif';
+import SectionHeader from '../components/ui/SectionHeader';
 
-const wishlistItems = [
-  { id: 1, name: 'Gold Fusion Dress', price: 8999, category: 'Western', image: '/assets/western_model_1778095780004.png' },
-  { id: 2, name: 'Blush Rose Kurti', price: 4999, category: 'Kurtis', image: '/assets/kurti_model_1778095763402.png' },
-  { id: 3, name: 'Regal Festive Lehenga', price: 24999, category: 'Festive', image: '/assets/festive_model_1778095801416.png' },
-];
+export default function Wishlist() {
+  const { items: wishlist, fetchWishlist, toggleWishlist, isLoading } = useWishlistStore();
+  const { addToCart } = useCartStore();
+  const { openCart } = useUIStore();
 
-const Wishlist = () => {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => { window.scrollTo(0, 0); fetchWishlist(); }, []);
+
+  const handleMoveToCart = (item) => {
+    addToCart(item, 'Standard', null);
+    toggleWishlist(item.id);
+    openCart();
+  };
 
   return (
-    <div className="pt-32 pb-24 bg-background min-h-screen">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h1 className="font-serif text-5xl text-text mb-4 flex items-center justify-center gap-4">
-            <Heart className="w-10 h-10 text-primary fill-current" />
-            My Wishlist
-          </h1>
-          <p className="text-gray-500 font-sans">{wishlistItems.length} items saved</p>
-        </div>
+    <div className="pt-28 pb-24 bg-background min-h-screen">
+      <div className="max-w-7xl mx-auto px-6">
+        <SectionHeader tag="My Wishlist" title="Saved with" titleLine2="Love"
+          subtitle={`${wishlist.length} piece${wishlist.length !== 1 ? 's' : ''} saved for later`}
+          className="mb-16" />
 
-        {wishlistItems.length === 0 ? (
-          <div className="text-center py-24">
-            <Heart className="w-16 h-16 text-gray-200 mx-auto mb-6" />
-            <h2 className="font-serif text-2xl text-gray-400 mb-4">Your wishlist is empty</h2>
-            <Link to="/shop" className="inline-block px-8 py-3 bg-primary text-white font-sans text-sm tracking-widest uppercase hover:bg-secondary hover:text-primary transition-all duration-500">
-              Discover Collection
+        {isLoading && (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            {[1,2,3,4].map(i => <div key={i}><div className="aspect-[3/4] shimmer mb-4" /><div className="shimmer h-4 mb-2" /><div className="shimmer h-3 w-1/2" /></div>)}
+          </div>
+        )}
+
+        {!isLoading && wishlist.length === 0 && (
+          <div className="flex flex-col items-center py-24 gap-6">
+            <LotusMotif size={90} color="#C9A84C" opacity={0.25} />
+            <p className="font-display italic text-text/30 text-2xl" style={{ fontWeight: 300 }}>Save what moves your soul</p>
+            <p className="font-sans text-xs text-text/25 text-center max-w-xs">Browse our collections and heart the pieces that speak to you</p>
+            <Link to="/shop" className="px-8 py-3 font-sans text-xs tracking-heritage uppercase transition-all hover:shadow-gold"
+              style={{ background: '#6B1A1A', color: '#F5EFE6' }}>
+              Explore Collections
             </Link>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {wishlistItems.map((item, index) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group"
-              >
-                <div className="relative overflow-hidden aspect-[3/4] mb-4 bg-white shadow-sm">
-                  <Link to={`/product/${item.id}`}>
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                    />
-                  </Link>
-                  {/* Remove from wishlist */}
-                  <button className="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:bg-primary hover:text-white transition-all">
-                    <Heart className="w-4 h-4 fill-current text-primary" />
+        )}
+
+        {!isLoading && wishlist.length > 0 && (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+            {wishlist.map((item, i) => (
+              <motion.div key={item.id}
+                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }} transition={{ delay: i * 0.08 }}
+                className="group relative">
+                <div className="relative aspect-[3/4] overflow-hidden bg-sand mb-4">
+                  <img src={item.image} alt={item.name}
+                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+                  <button onClick={() => toggleWishlist(item.id)}
+                    className="absolute top-3 right-3 w-8 h-8 bg-ivory/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:bg-primary hover:text-ivory text-text/50">
+                    <X className="w-3.5 h-3.5" />
                   </button>
-                  {/* Quick Add */}
-                  <div className="absolute inset-x-0 bottom-0 p-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500 translate-y-2 group-hover:translate-y-0">
-                    <button className="w-full py-3 bg-white text-primary text-xs uppercase tracking-widest font-medium hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-2 shadow-lg">
-                      <ShoppingCart className="w-4 h-4" />
-                      Add to Cart
+                  <div className="absolute inset-x-0 bottom-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                    <button onClick={() => handleMoveToCart(item)}
+                      className="w-full py-3 flex items-center justify-center gap-2 font-sans text-[10px] tracking-heritage uppercase"
+                      style={{ background: '#6B1A1A', color: '#F5EFE6' }}>
+                      <ShoppingBag className="w-3.5 h-3.5" /> Move to Cart
                     </button>
                   </div>
                 </div>
-                <div className="text-center">
-                  <p className="text-xs text-gray-400 uppercase tracking-widest mb-1">{item.category}</p>
-                  <Link to={`/product/${item.id}`}>
-                    <h3 className="font-serif text-lg text-text hover:text-primary transition-colors">{item.name}</h3>
-                  </Link>
-                  <p className="text-sm text-gray-600 mt-1">₹{item.price.toLocaleString()}</p>
-                </div>
+                <p className="font-sans text-[9px] tracking-royal uppercase text-text/35 mb-1">{item.category}</p>
+                <Link to={`/product/${item.id}`}>
+                  <h3 className="font-display text-base text-text hover:text-primary transition-colors leading-tight mb-1" style={{ fontWeight: 400 }}>{item.name}</h3>
+                </Link>
+                <p className="font-display text-sm text-primary">₹{item.price?.toLocaleString()}</p>
               </motion.div>
             ))}
           </div>
@@ -76,6 +80,4 @@ const Wishlist = () => {
       </div>
     </div>
   );
-};
-
-export default Wishlist;
+}

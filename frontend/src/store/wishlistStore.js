@@ -18,22 +18,13 @@ const useWishlistStore = create((set, get) => ({
 
   // ── Toggle product in wishlist ───────────────────────────────────────────────
   toggleWishlist: async (productId) => {
-    const isWishlisted = get().items.some(p => p.id === productId);
-    // Optimistic update
-    set((state) => ({
-      items: isWishlisted
-        ? state.items.filter(p => p.id !== productId)
-        : [...state.items, { id: productId }],
-    }));
     try {
       await api.post('/users/wishlist', { productId });
+      // Fetch fresh wishlist to get full product data
+      const { data } = await api.get('/users/wishlist');
+      set({ items: data });
     } catch {
-      // Revert on error
-      set((state) => ({
-        items: isWishlisted
-          ? [...state.items, { id: productId }]
-          : state.items.filter(p => p.id !== productId),
-      }));
+      // ignore
     }
   },
 

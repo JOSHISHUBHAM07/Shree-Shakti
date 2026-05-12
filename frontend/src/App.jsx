@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import LoadingScreen from './components/ui/LoadingScreen';
 import ProtectedRoute from './components/ui/ProtectedRoute';
@@ -13,10 +13,16 @@ import Checkout from './pages/Checkout';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import AuthCallback from './pages/AuthCallback';
-import Dashboard from './pages/Dashboard';
 import Wishlist from './pages/Wishlist';
 import Admin from './pages/Admin';
 import NotFound from './pages/NotFound';
+import SearchResults from './pages/SearchResults';
+import OrderSuccess from './pages/OrderSuccess';
+import OrderTracking from './pages/OrderTracking';
+import Profile from './pages/Profile';
+import FAQ from './pages/FAQ';
+import Contact from './pages/Contact';
+import Artisans from './pages/Artisans';
 
 function App() {
   const [appLoading, setAppLoading] = useState(true);
@@ -24,7 +30,6 @@ function App() {
 
   useEffect(() => {
     initialize().finally(() => {
-      // Show loading screen for at least 1.8s
       setTimeout(() => setAppLoading(false), 1800);
     });
   }, []);
@@ -47,11 +52,21 @@ function App() {
               <Route index element={<Home />} />
               <Route path="shop" element={<Shop />} />
               <Route path="product/:id" element={<ProductDetails />} />
+              <Route path="search" element={<SearchResults />} />
+              <Route path="faq" element={<FAQ />} />
+              <Route path="contact" element={<Contact />} />
+              <Route path="artisans" element={<Artisans />} />
+
+              {/* Dashboard removed — redirect to profile */}
+              <Route path="dashboard" element={<Navigate to="/profile" replace />} />
 
               {/* Protected */}
               <Route path="checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
-              <Route path="dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>} />
+              <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+              <Route path="order-success/:id" element={<ProtectedRoute><OrderSuccess /></ProtectedRoute>} />
+              <Route path="order-success" element={<ProtectedRoute><OrderSuccess /></ProtectedRoute>} />
+              <Route path="orders/:id" element={<ProtectedRoute><OrderTracking /></ProtectedRoute>} />
 
               {/* Admin only */}
               <Route path="admin" element={<ProtectedRoute adminOnly><Admin /></ProtectedRoute>} />

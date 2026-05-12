@@ -7,7 +7,7 @@ const navLinks = [
   { to: '/', label: 'Home', icon: Home },
   { to: '/shop', label: 'Shop', icon: Store },
   { to: '/wishlist', label: 'Wishlist', icon: Heart },
-  { to: '/dashboard', label: 'My Account', icon: User },
+  { to: '/profile', label: 'My Account', icon: User },
 ];
 
 const MobileNav = ({ isOpen, onClose }) => {

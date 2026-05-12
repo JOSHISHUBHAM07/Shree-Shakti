@@ -7,13 +7,15 @@ const AuthCallback = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Supabase handles the URL hash/code automatically via onAuthStateChange
-    // We just need to wait and redirect
     const checkSession = async () => {
       if (supabase) {
         const { data: { session } } = await supabase.auth.getSession();
         if (session) {
-          navigate('/dashboard', { replace: true });
+          // Persist token for backend API calls
+          if (session.access_token) {
+            localStorage.setItem('ss_token', session.access_token);
+          }
+          navigate('/', { replace: true });
         } else {
           navigate('/login', { replace: true });
         }
@@ -23,7 +25,7 @@ const AuthCallback = () => {
     };
 
     // Give Supabase a moment to process the callback URL
-    const timer = setTimeout(checkSession, 500);
+    const timer = setTimeout(checkSession, 800);
     return () => clearTimeout(timer);
   }, [navigate]);
 
